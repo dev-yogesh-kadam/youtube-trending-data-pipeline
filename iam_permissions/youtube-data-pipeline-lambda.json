@@ -1,0 +1,79 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "AthenaAccess",
+			"Effect": "Allow",
+			"Action": [
+				"athena:StartQueryExecution",
+				"athena:GetQueryExecution",
+				"athena:GetQueryResults",
+				"athena:GetWorkGroup",
+				"athena:ListWorkGroups",
+				"athena:StopQueryExecution",
+				"athena:GetDataCatalog",
+				"athena:ListDataCatalogs",
+				"athena:GetWorkGroup",
+				"athena:ListWorkGroups"
+			],
+			"Resource": [
+				"arn:aws:athena:ap-south-1:728393074108:workgroup/primary",
+				"*"
+			]
+		},
+		{
+			"Sid": "GlueAccess",
+			"Effect": "Allow",
+			"Action": [
+				"glue:GetDatabase",
+				"glue:GetDatabases",
+				"glue:GetTable",
+				"glue:GetTables",
+				"glue:GetPartition",
+				"glue:GetPartitions",
+				"glue:BatchGetPartition",
+				"glue:CreateTable",
+				"glue:UpdateTable",
+				"glue:CreatePartition",
+				"glue:BatchCreatePartition"
+			],
+			"Resource": "*"
+		},
+		{
+			"Sid": "S3Access",
+			"Effect": "Allow",
+			"Action": [
+				"s3:GetObject",
+				"s3:PutObject",
+				"s3:DeleteObject",
+				"s3:ListBucket"
+			],
+			"Resource": [
+				"arn:aws:s3:::youtube-bronze-layer-data-pipeline-ap-south01",
+				"arn:aws:s3:::youtube-bronze-layer-data-pipeline-ap-south01/*",
+				"arn:aws:s3:::youtube-silver-layer-data-pipeline-ap-south01",
+				"arn:aws:s3:::youtube-silver-layer-data-pipeline-ap-south01/*",
+				"arn:aws:s3:::youtube-data-pipeline-glue-athena-bucket",
+				"arn:aws:s3:::youtube-data-pipeline-glue-athena-bucket/*"
+			]
+		},
+		{
+			"Sid": "SNSAccess",
+			"Effect": "Allow",
+			"Action": [
+				"sns:Publish"
+			],
+			"Resource": "arn:aws:sns:ap-south-1:728393074108:yt-data-pipeline-sns"
+		},
+		{
+			"Sid": "CloudWatchLogs",
+			"Effect": "Allow",
+			"Action": [
+				"logs:CreateLogGroup",
+				"logs:CreateLogStream",
+				"logs:PutLogEvents"
+			],
+			"Resource": "*"
+		}
+	]
+}

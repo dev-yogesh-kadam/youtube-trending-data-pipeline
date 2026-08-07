@@ -1,0 +1,51 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "S3FullAccess",
+			"Effect": "Allow",
+			"Action": [
+				"s3:GetObject",
+				"s3:PutObject",
+				"s3:ListBucket",
+				"s3:DeleteObject"
+			],
+			"Resource": [
+				"arn:aws:s3:::youtube-bronze-layer-data-pipeline-ap-south01/*",
+				"arn:aws:s3:::youtube-bronze-layer-data-pipeline-ap-south01",
+				"arn:aws:s3:::youtube-silver-layer-data-pipeline-ap-south01/*",
+				"arn:aws:s3:::youtube-silver-layer-data-pipeline-ap-south01",
+				"arn:aws:s3:::youtube-gold-layer-data-pipeline-ap-south01/*",
+				"arn:aws:s3:::youtube-gold-layer-data-pipeline-ap-south01",
+				"arn:aws:s3:::youtube-data-pipeline-scripts-ap-south01/*",
+				"arn:aws:s3:::youtube-data-pipeline-scripts-ap-south01"
+			]
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				"logs:CreateLogGroup",
+				"logs:CreateLogStream",
+				"logs:PutLogEvents",
+				"logs:DescribeLogStreams"
+			],
+			"Resource": "*"
+		},
+		{
+			"Effect": "Allow",
+			"Action": [
+				"glue:GetDatabase",
+				"glue:GetDatabases",
+				"glue:GetTable",
+				"glue:GetTables",
+				"glue:GetPartition",
+				"glue:GetPartitions",
+				"glue:BatchGetPartition",
+				"glue:BatchCreatePartition",
+				"glue:CreateTable",
+				"glue:UpdateTable"
+			],
+			"Resource": "*"
+		}
+	]
+}
